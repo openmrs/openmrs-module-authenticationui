@@ -15,6 +15,7 @@
 	<thead>
 		<tr>
 			<th>${ ui.message("authenticationui.login.username")}</th>
+			<th>${ ui.message("authenticationui.activeUsers.sessionLocation") }</th>
 			<th>${ ui.message("authenticationui.activeUsers.ipAddress") }</th>
 			<th>${ ui.message("authenticationui.activeUsers.loginDate") }</th>
 			<th>${ ui.message("authenticationui.activeUsers.lastActivityDate") }</th>
@@ -24,6 +25,7 @@
 		<% activeUsers.each {  %>
 	 	<tr>
 	 		<td>${ ui.format(it.username) }</td>
+			<td>${ ui.encodeHtmlContent(ui.format(sessionLocations[it.loginId])) }</td>
 			<td>${ ui.format(it.ipAddress) }</td>
 			<td>${ ui.format(it.loginDate) }</td>
 			<td>${ ui.format(it.lastActivityDate) }</td>
