@@ -15,20 +15,20 @@
 	<thead>
 		<tr>
 			<th>${ ui.message("authenticationui.login.username")}</th>
-			<th>${ ui.message("authenticationui.activeUsers.sessionLocation") }</th>
 			<th>${ ui.message("authenticationui.activeUsers.ipAddress") }</th>
 			<th>${ ui.message("authenticationui.activeUsers.loginDate") }</th>
 			<th>${ ui.message("authenticationui.activeUsers.lastActivityDate") }</th>
+			<th>${ ui.message("authenticationui.activeUsers.sessionLocation") }</th>
 		</tr>
 	</thead>
 	<tbody>
 		<% activeUsers.each {  %>
 	 	<tr>
 	 		<td>${ ui.format(it.username) }</td>
-			<td>${ ui.encodeHtmlContent(ui.format(sessionLocations[it.loginId])) }</td>
 			<td>${ ui.format(it.ipAddress) }</td>
 			<td>${ ui.format(it.loginDate) }</td>
 			<td>${ ui.format(it.lastActivityDate) }</td>
+			<td>${ ui.encodeHtmlContent(sessionLocations[it.loginId]?.name ?: "") }</td>
 		</tr>
 		<% } %>
 	</tbody>
