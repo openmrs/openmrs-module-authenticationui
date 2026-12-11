@@ -18,6 +18,7 @@
 			<th>${ ui.message("authenticationui.activeUsers.ipAddress") }</th>
 			<th>${ ui.message("authenticationui.activeUsers.loginDate") }</th>
 			<th>${ ui.message("authenticationui.activeUsers.lastActivityDate") }</th>
+			<th>${ ui.message("authenticationui.activeUsers.sessionLocation") }</th>
 		</tr>
 	</thead>
 	<tbody>
@@ -27,6 +28,7 @@
 			<td>${ ui.format(it.ipAddress) }</td>
 			<td>${ ui.format(it.loginDate) }</td>
 			<td>${ ui.format(it.lastActivityDate) }</td>
+			<td>${ ui.encodeHtmlContent(sessionLocations[it.loginId]?.name ?: "") }</td>
 		</tr>
 		<% } %>
 	</tbody>
